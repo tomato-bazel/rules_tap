@@ -1,5 +1,5 @@
 # Bazel rules + prebuilt CLI for tap — change-based test selection, target-graph impact, flake
-# tracking, culprit-finding for SAVVI Bazel workspaces.
+# tracking, culprit-finding for Bazel workspaces.
 #
 # PUBLIC rules layer only. The tap engine/server/proto source stays private in fastverk/tap; the
 # `tap` CLI arrives as a prebuilt, per-arch binary fetched from THIS repo's GitHub release assets

@@ -1,12 +1,12 @@
 # rules_tap
 
-The **public** Bazel surface for [tap](https://github.com/fastverk/tap) — SAVVI's Test Automation
+The **public** Bazel surface for [tap](https://github.com/fastverk/tap) — a Test Automation
 Platform (change-based test selection, target-graph impact analysis, flake tracking, culprit-finding).
 
 This repo ships only the thin Starlark rules + the **prebuilt `tap` CLI** (fetched per-arch from this
 repo's GitHub release assets). The engine, gRPC server/daemon, proto contracts, and deploy stay
 **private** in `fastverk/tap`. Consumers resolve `rules_tap` anonymously — no access to the private
-source — exactly how `rules_lang` ships prebuilt atlas oleans for the private `aion/polyglot` engine.
+source — exactly how `rules_lang` ships prebuilt atlas oleans for the private `gnomon/polyglot` engine.
 
 ## Install
 
@@ -56,7 +56,7 @@ load("@rules_tap//ci:defs.bzl", "tap_ci_feature")
 
 fastverk_project(
     name = "project",
-    repo = "aion/db",
+    repo = "gnomon/db",
     features = {"tap": tap_ci_feature()},  # adds the `test:affected` lane to the generated pipeline
 )
 ```

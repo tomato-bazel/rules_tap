@@ -13,7 +13,7 @@ generated pipeline with ZERO coupling between the two modules:
 
     fastverk_project(
         name = "project",
-        repo = "aion/db",
+        repo = "gnomon/db",
         features = {"tap": tap_ci_feature()},
     )
 

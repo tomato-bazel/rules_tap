@@ -3,7 +3,7 @@
 The private fastverk/tap repo's `publish-tap-cli` workflow builds `tap-<os>_<arch>.tar.gz` (each
 containing the `tap` binary) and attaches it to the matching `tap-cli-v<ver>` release here. `//cli:tap`
 selects the arch-matching binary — no engine source, no Rust toolchain, no recompile. Mirrors
-rules_lang//lean:atlas.bzl ↔ aion/polyglot's publish_atlas_olean.
+rules_lang//lean:atlas.bzl ↔ gnomon/polyglot's publish_atlas_olean.
 
 When the CLI is re-released, bump _BASE + the per-arch sha256 (the publish-tap-cli workflow opens
 that bump PR automatically).
