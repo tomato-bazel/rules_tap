@@ -55,7 +55,7 @@ jobs:
           fi
 
   roma:
-    name: Roma alpha.5 (${{ matrix.platform }})
+    name: Roma alpha.7 (${{ matrix.platform }})
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
@@ -65,7 +65,7 @@ jobs:
         include:
           - platform: Linux
             runner: boston-linux-x64-roma-ci
-            sha256: eba5d5a3fe09b42e2e9200620c02efe97bfedfb328fa0e2928051f734eb03726
+            sha256: b6d0d46f04c8c75f6943799eaaa7666ea075e3424880a980a560baf5828f066a
           - platform: macOS
             runner: macos-latest
     steps:
@@ -103,9 +103,9 @@ jobs:
           HOME: ${{ steps.environment.outputs.home }}
           PATH: ${{ steps.environment.outputs.path }}
         with:
-          version: v0.1.0-alpha.5
-          source: 195f0694611e39d8be03514db83fa962baf196d5
-          sha256: ${{ matrix.sha256 || (runner.arch == 'ARM64' && '7f036fd03d080650e2dc534bf79e8df249c67a0d349eb9d5b23fbe637e9ffd53' || '30b2cc64803eb604a545b139c55ef9b9f8fed7a3e45b1a5d153ef70624294417') }}
+          version: v0.1.0-alpha.7
+          source: 94bbcd512ff44496bc475255e0ab1501945fd6eb
+          sha256: ${{ matrix.sha256 || (runner.arch == 'ARM64' && 'cccff6c38467494db35e5b31da427780ea1d8d06a3faa4b0c9e4a7d0fa54f0c8' || '431fc82889e9cc53e9b7724de23234dc626e679722443dc1095ca95dad84ef18') }}
           release-token: ${{ steps.roma_read.outputs.token }}
           resolve-native-modules: 'true'
           registries: |
