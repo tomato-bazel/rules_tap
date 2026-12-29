@@ -1,3 +1,4 @@
+<!-- Generated from //docs:README.md.tmpl. Edit that file, then: bazel run //docs:module_readme.write -->
 # rules_tap
 
 The **public** Bazel surface for [tap](https://github.com/fastverk/tap) — a Test Automation
@@ -10,16 +11,16 @@ source — exactly how `rules_lang` ships prebuilt atlas oleans for the private 
 
 ## Install
 
-`.bazelrc`:
+Add the registry to `.bazelrc`. Bazel asks registries in order, so keep it first:
 
 ```
-common --registry=https://raw.githubusercontent.com/fastverk/bazel-registry/main/
+common --registry=https://registry.tbzl.dev/
 common --registry=https://bcr.bazel.build/
 ```
 
-`MODULE.bazel`:
+Then in `MODULE.bazel`:
 
-```python
+```starlark
 bazel_dep(name = "rules_tap", version = "0.0.3")
 ```
 
@@ -48,7 +49,7 @@ bazel run @rules_tap//cli:tap -- affected --base "$CI_MERGE_REQUEST_DIFF_BASE_SH
   | xargs -r bazel test --keep_going
 ```
 
-Or, on a [`fastverk_project`](https://github.com/fastverk/rules_ci) (rules_ci) repo, get that lane
+Or, on a [`fastverk_project`](https://github.com/tomato-bazel/rules_ci) (rules_ci) repo, get that lane
 **by convention** — no hand-wired script — via the `tap_ci_feature()` helper:
 
 ```python

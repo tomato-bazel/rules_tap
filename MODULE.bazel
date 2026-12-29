@@ -15,7 +15,7 @@ bazel_dep(name = "bazel_skylib", version = "1.8.2")
 
 # Dev-only.
 bazel_dep(name = "rules_shell", version = "0.6.1", dev_dependency = True)
-bazel_dep(name = "stardoc", version = "0.7.2", dev_dependency = True)
+bazel_dep(name = "rules_readme", version = "0.0.5", dev_dependency = True)
 
 # Per-arch prebuilt `tap` CLI, fetched from this repo's GitHub releases (built + uploaded by the
 # private fastverk/tap repo's publish-tap-cli workflow).

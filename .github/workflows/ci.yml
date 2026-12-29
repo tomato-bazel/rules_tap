@@ -4,7 +4,6 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
 
 # Cancel in-flight runs when a new commit lands on the same ref.
 concurrency:
@@ -15,6 +14,11 @@ permissions:
   contents: read
 
 jobs:
+  rules:
+    uses: tomato-bazel/setup-tbzl/.github/workflows/rules-ci.yml@v1
+    with:
+      targets: //docs/...
+
   test:
     if: github.event_name == 'pull_request'
     name: bazel test //...
@@ -112,9 +116,14 @@ jobs:
             https://registry.tbzl.dev
             https://bcr.bazel.build
           build-args: |
+            --define
+            @protobuf//bazel/toolchains:prefer_prebuilt_protoc=true
             --jobs=2
             //...
-          test-args: //...
+          test-args: |
+            --define
+            @protobuf//bazel/toolchains:prefer_prebuilt_protoc=true
+            //...
       - name: Check Tap startup with Roma
         shell: bash
         env:
@@ -129,14 +138,13 @@ jobs:
             tee "$RUNNER_TEMP/roma-evidence/tap-version.txt"
           test -s "$RUNNER_TEMP/roma-evidence/tap-version.txt"
 
-  buildifier:
-    name: buildifier lint
+  gate:
+    name: rules gate
+    if: always()
+    needs: [rules, test, roma]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: install buildifier
-        run: |
-          curl -fsSL -o /usr/local/bin/buildifier \
-            https://github.com/bazelbuild/buildtools/releases/download/v7.3.1/buildifier-linux-amd64
-          chmod +x /usr/local/bin/buildifier
-      - run: buildifier --mode=check --lint=warn -r .
+      - uses: tomato-bazel/setup-tbzl/gate@v1
+        with:
+          needs: ${{ toJSON(needs) }}
+          may-skip: roma test
